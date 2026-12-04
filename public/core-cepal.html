@@ -600,6 +600,75 @@
   .subnav a{font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:20px;border:1px solid var(--border-strong);background:#fff;color:var(--ink-soft);text-decoration:none;}
   .subnav a:hover{border-color:var(--giz-red);color:var(--giz-red-dark);}
 
+  /* ===== Botón de ayuda y recorrido guiado ===== */
+  .help-fab{position:fixed;right:20px;bottom:20px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--giz-red);color:#fff;font:800 24px/1 var(--sans);cursor:pointer;box-shadow:0 6px 20px rgba(28,39,51,.28);display:flex;align-items:center;justify-content:center;}
+  .help-fab:hover{background:var(--giz-red-dark);}
+  .help-fab:focus-visible,.fb-menu button:focus-visible,.fb-modal button:focus-visible,.tour-card button:focus-visible{outline:3px solid #1F2328;outline-offset:2px;}
+  .help-hint{position:fixed;right:84px;bottom:24px;z-index:60;max-width:270px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(28,39,51,.18);padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:8px;}
+  .help-hint b{font-size:14px;}
+  .help-hint .row{display:flex;gap:8px;}
+  .help-hint button{min-height:36px;padding:0 12px;border-radius:6px;font:600 13px var(--sans);cursor:pointer;border:1px solid var(--border-strong);background:#fff;color:var(--ink);}
+  .help-hint button.pri{background:var(--giz-red);border-color:var(--giz-red);color:#fff;}
+  #tourDim{position:fixed;z-index:70;border-radius:10px;box-shadow:0 0 0 4000px rgba(20,24,32,.55);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s;}
+  #tourDim.center{left:50%!important;top:40%!important;width:0!important;height:0!important;}
+  .tour-block{position:fixed;inset:0;z-index:69;}
+  .tour-card{position:fixed;z-index:71;width:360px;max-width:calc(100vw - 24px);background:#fff;border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.32);padding:16px 18px;display:flex;flex-direction:column;gap:9px;transition:left .25s,top .25s;}
+  .tour-card h4{margin:0;font-size:17px;line-height:1.3;}
+  .tour-card p{margin:0;font-size:14px;line-height:1.55;color:var(--ink);}
+  .tour-top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink-mute);}
+  .tour-top button{margin-left:auto;width:34px;height:34px;border:0;background:transparent;border-radius:6px;font-size:21px;line-height:1;color:var(--ink-soft);cursor:pointer;}
+  .tour-top button:hover{background:var(--page-bg);}
+  .tour-dots{display:flex;gap:4px;flex-wrap:wrap;}
+  .tour-dots i{width:7px;height:7px;border-radius:50%;background:var(--border-strong);}
+  .tour-dots i.on{background:var(--giz-red);}
+  .tour-nav{display:flex;justify-content:space-between;gap:8px;}
+  .tour-nav button{min-height:40px;padding:0 15px;border-radius:6px;font:700 13.5px var(--sans);cursor:pointer;}
+  .tour-nav .prev{border:1px solid var(--border-strong);background:#fff;color:var(--ink);}
+  .tour-nav .prev:disabled{opacity:.4;cursor:default;}
+  .tour-nav .next{border:1px solid var(--giz-red);background:var(--giz-red);color:#fff;}
+
+  /* ===== Feedback con clic derecho ===== */
+  .fb-menu{position:fixed;z-index:80;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 28px rgba(28,39,51,.22);padding:6px;min-width:250px;display:flex;flex-direction:column;}
+  .fb-menu button{display:flex;align-items:center;gap:10px;text-align:left;min-height:40px;padding:6px 10px;border:0;border-radius:6px;background:transparent;font:600 13.5px var(--sans);color:var(--ink);cursor:pointer;}
+  .fb-menu button:hover{background:var(--red-bg);color:var(--giz-red-dark);}
+  .fb-menu small{display:block;padding:4px 10px 4px;font-size:11.5px;color:var(--ink-mute);}
+  .fb-zone-flash{outline:3px dashed var(--giz-red)!important;outline-offset:4px;border-radius:6px;}
+  .fb-back{position:fixed;inset:0;z-index:90;background:rgba(20,24,32,.5);display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto;}
+  .fb-modal{width:min(620px,100%);background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:20px 22px;display:flex;flex-direction:column;gap:12px;}
+  .fb-modal h3{margin:0;font-size:18px;}
+  .fb-modal .lead{margin:0;font-size:13px;color:var(--ink-soft);}
+  .fb-zone{background:var(--page-bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;}
+  .fb-zone b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-mute);margin-bottom:2px;}
+  .fb-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:560px){.fb-row{grid-template-columns:1fr;}}
+  .fb-f{display:flex;flex-direction:column;gap:4px;}
+  .fb-f label{font-size:12.5px;font-weight:700;color:var(--ink);}
+  .fb-f label span{font-weight:400;color:var(--ink-mute);}
+  .fb-f input,.fb-f textarea{width:100%;padding:9px 11px;border-radius:6px;border:1px solid var(--border-strong);font:16px/1.45 var(--sans);color:var(--ink);background:#fff;}
+  .fb-f textarea{min-height:74px;resize:vertical;}
+  .fb-f input:focus,.fb-f textarea:focus{outline:none;border-color:var(--giz-slate);box-shadow:0 0 0 3px rgba(92,122,138,.15);}
+  .fb-f .hint{font-size:11.5px;color:var(--ink-mute);}
+  .fb-types{display:flex;flex-wrap:wrap;gap:6px;}
+  .fb-types button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--border-strong);background:#fff;font:600 12.5px var(--sans);color:var(--ink-soft);cursor:pointer;}
+  .fb-types button[aria-pressed="true"]{background:var(--giz-red);border-color:var(--giz-red);color:#fff;}
+  .fb-quality{border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;}
+  .fb-meter{height:6px;background:var(--border);border-radius:3px;margin:6px 0 8px;overflow:hidden;}
+  .fb-meter div{height:6px;border-radius:3px;transition:width .2s;}
+  .fb-quality ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;}
+  .fb-quality li::before{content:'○ ';color:var(--ink-mute);}
+  .fb-quality li.ok{color:var(--green-fg);}
+  .fb-quality li.ok::before{content:'● ';color:var(--green-fg);}
+  .fb-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;}
+  .fb-actions button,.fb-actions a{min-height:42px;padding:0 16px;border-radius:6px;font:700 13.5px var(--sans);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;}
+  .fb-actions .sec{border:1px solid var(--border-strong);background:#fff;color:var(--ink);}
+  .fb-actions .pri{border:1px solid var(--giz-red);background:var(--giz-red);color:#fff;}
+  .fb-actions .pri:disabled{opacity:.45;cursor:default;}
+  .fb-msg{font-size:12.5px;margin:0;}
+  .fb-msg.err{color:var(--red-fg);}
+  .fb-msg.ok{color:var(--green-fg);}
+  @media(prefers-reduced-motion:reduce){#tourDim,.tour-card,.fb-meter div{transition:none;}}
+  @media print{.help-fab,.help-hint{display:none!important;}}
+
 </style>
 </head>
 <body>
@@ -1291,7 +1360,8 @@
     <footer>
       <div class="foot-line">
         <span>Preparado para el Clúster CEPAL-DEK a partir de la documentación oficial de Information Management, GIZ. Última actualización: 4 de diciembre de 2026.</span>
-        <span>¿Dudas? records-management@giz.de · Problemas con la sala: ticket ITSC (categoría “CORE”) con nombre de sala, país/OE y número SAP.</span>
+        <span>¿Algo no está claro o falta? Haz clic derecho en cualquier parte y elige “Enviar feedback sobre esta zona”.</span>
+        <span>¿Dudas sobre CORE? records-management@giz.de · Problemas con la sala: ticket ITSC (categoría “CORE”) con nombre de sala, país/OE y número SAP.</span>
       </div>
     </footer>
   </div>
@@ -1873,7 +1943,7 @@
   });
   document.addEventListener('keydown', function (e) {
     var view = document.getElementById('paso-a-paso');
-    if (!view || !view.classList.contains('on') || document.body.classList.contains('searching')) return;
+    if (window.coreTourActive || !view || !view.classList.contains('on') || document.body.classList.contains('searching')) return;
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
     if (e.key === 'ArrowRight' && n < CASES[cur].steps.length - 1) { hidden = false; go(n + 1, true); }
     if (e.key === 'ArrowLeft' && n > 0) { hidden = false; go(n - 1, true); }
@@ -1897,6 +1967,7 @@
     var target = scrollTarget ? document.getElementById(scrollTarget) : null;
     if (target) target.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
   }
+  window.coreShowView = showView;
   function route() {
     var h = (location.hash || '').replace('#', '');
     if (!h) { showView('inicio'); return; }
@@ -2024,6 +2095,301 @@
   route();
 
 })();
+/* ===== Recorrido guiado (botón ?) y feedback con clic derecho ===== */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  /* ---------- Recorrido ---------- */
+  var STEPS = [
+    { v: 'inicio', s: null, t: 'Bienvenida/o a la guía CORE', x: 'En un minuto te muestro dónde está cada cosa. Sal con Esc cuando quieras y vuelve a empezar con el botón “?”.' },
+    { v: 'inicio', s: '.tabbar', t: 'Las secciones', x: 'Cada pestaña abre una sección: Inicio para orientarte, Paso a paso para practicar, Qué archivar para decidir, y el resto como referencia.' },
+    { v: 'inicio', s: '#searchBox', t: 'Buscar en toda la guía', x: 'Escribe una palabra (por ejemplo “rechazo” o “Category”) y verás los resultados de todas las secciones a la vez.' },
+    { v: 'inicio', s: '#inicio .task-group', t: 'Empieza por tu tarea', x: 'Elige lo que necesitas hacer hoy según tu rol. Cada tarjeta abre directamente el tutorial que corresponde.' },
+    { v: 'inicio', s: '#execSummary', t: 'Lo esencial, en una página', x: 'Fechas, roles y reglas clave. Se puede imprimir o guardar en PDF para compartirlo.' },
+    { v: 'paso-a-paso', s: '#casePicker', t: 'Elige un caso', x: 'Ocho tutoriales: para quien archiva, para Records Managers y para managers.' },
+    { v: 'paso-a-paso', s: '#flowmap', t: 'El mapa del proceso', x: 'Muestra quién hace qué y en qué paso vas. Las cajas punteadas abren el caso de la otra persona.' },
+    { v: 'paso-a-paso', s: '#twin', t: 'La simulación de Teams', x: 'Reproduce la sala CORE con la interfaz en inglés, tal como la verás. Avanza con los botones o con las flechas ← →.' },
+    { v: 'que-archivar', s: '#tree', t: '¿Esto se archiva?', x: 'Responde unas preguntas y llegas a una respuesta concreta: si se archiva, con qué categoría y quién podrá verlo.' },
+    { v: 'que-archivar', s: '#finder-anchor .finder-bar', t: 'Buscador de tipos de documento', x: 'Los 225 tipos de la lista oficial, cruzados con las categorías de CORE. Busca en español, inglés o alemán.' },
+    { v: 'metadatos', s: '#metadatos .ref-table', t: 'Campos y accesos', x: 'Qué significa cada campo del formulario y quién ve qué en el archivo.' },
+    { v: 'faq', s: '#faqSearch', t: 'Preguntas frecuentes', x: 'Busca por palabra o filtra por tema.' },
+    { v: 'inicio', s: null, t: '¿Algo no está claro o falta?', x: 'Haz clic derecho en cualquier parte de la guía y elige “Enviar feedback sobre esta zona”. Te ayudo a escribirlo y se genera un correo listo para enviar.' },
+    { v: 'inicio', s: '#helpFab', t: 'Vuelve cuando quieras', x: 'Este botón repite el recorrido.' }
+  ];
+  var tn = 0, open = false, lastFocus = null;
+  var fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 'help-fab'; fab.id = 'helpFab'; fab.textContent = '?';
+  fab.setAttribute('aria-label', 'Recorrido guiado por la guía'); fab.title = 'Recorrido guiado';
+  document.body.appendChild(fab);
+  var dim = null, card = null, block = null;
+
+  function startTour() {
+    closeHint(); closeMenu();
+    lastFocus = document.activeElement; open = true; tn = 0; window.coreTourActive = true; document.documentElement.style.scrollBehavior = 'auto';
+    store('coreTourSeen', '1');
+    block = document.createElement('div'); block.className = 'tour-block';
+    dim = document.createElement('div'); dim.id = 'tourDim';
+    card = document.createElement('div'); card.className = 'tour-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'tourT');
+    document.body.appendChild(block); document.body.appendChild(dim); document.body.appendChild(card);
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-t]'); if (!b) return;
+      var a = b.dataset.t;
+      if (a === 'next') { if (tn === STEPS.length - 1) endTour(); else goTour(tn + 1); }
+      if (a === 'prev') goTour(tn - 1);
+      if (a === 'end') endTour();
+    });
+    goTour(0);
+  }
+  function endTour() {
+    open = false; window.coreTourActive = false; document.documentElement.style.scrollBehavior = '';
+    [block, dim, card].forEach(function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); });
+    block = dim = card = null;
+    if (window.coreShowView) window.coreShowView('inicio');
+    (lastFocus && lastFocus.focus ? lastFocus : fab).focus();
+  }
+  function goTour(i) {
+    tn = clamp(i, 0, STEPS.length - 1);
+    var st = STEPS[tn];
+    if (window.coreShowView) window.coreShowView(st.v);
+    card.innerHTML = '<div class="tour-top"><span>' + (tn + 1) + ' de ' + STEPS.length + '</span><button type="button" data-t="end" aria-label="Cerrar el recorrido">×</button></div>'
+      + '<h4 id="tourT">' + esc(st.t) + '</h4><p>' + esc(st.x) + '</p>'
+      + '<div class="tour-dots" aria-hidden="true">' + STEPS.map(function (_, k) { return '<i class="' + (k <= tn ? 'on' : '') + '"></i>'; }).join('') + '</div>'
+      + '<div class="tour-nav"><button type="button" class="prev" data-t="prev"' + (tn === 0 ? ' disabled' : '') + '>‹ Anterior</button><button type="button" class="next" data-t="next">' + (tn === STEPS.length - 1 ? 'Terminar' : (tn === 0 ? 'Empezar ›' : 'Siguiente ›')) + '</button></div>';
+    var el = st.s ? document.querySelector(st.s) : null;
+    if (el && st.s !== '#helpFab' && st.s !== '.tabbar' && st.s !== '#searchBox') { el.scrollIntoView({ block: el.offsetHeight > window.innerHeight * 0.6 ? 'start' : 'center', behavior: 'auto' }); if (el.offsetHeight > window.innerHeight * 0.6) window.scrollBy(0, -16); }
+    if (st.s === '.tabbar' || st.s === '#searchBox') window.scrollTo(0, 0);
+    setTimeout(function () { placeTour(); setTimeout(placeTour, 280); var nb = card && card.querySelector('.next'); if (nb) nb.focus({ preventScroll: true }); }, 60);
+  }
+  function placeTour() {
+    if (!open || !card) return;
+    var st = STEPS[tn], el = st.s ? document.querySelector(st.s) : null;
+    var W = window.innerWidth, H = window.innerHeight, m = 12, g = 14, cw = card.offsetWidth, ch = card.offsetHeight;
+    if (!el) { dim.classList.add('center'); card.style.left = Math.max(m, (W - cw) / 2) + 'px'; card.style.top = Math.max(m, H * 0.4 - ch / 2) + 'px'; return; }
+    dim.classList.remove('center');
+    var r = el.getBoundingClientRect();
+    var t = { x: Math.max(r.left, 4), y: Math.max(r.top, 4), w: 0, h: 0 };
+    t.w = Math.min(r.right, W - 4) - t.x; t.h = Math.min(r.bottom, H - 4) - t.y;
+    dim.style.left = (t.x - 6) + 'px'; dim.style.top = (t.y - 6) + 'px'; dim.style.width = (t.w + 12) + 'px'; dim.style.height = (t.h + 12) + 'px';
+    var x, y;
+    if (r.height > H * 0.6) { x = clamp(W - cw - 84, m, W); y = H - ch - m; }
+    else if (t.y + t.h + g + ch <= H - m) { y = t.y + t.h + g; x = clamp(t.x + t.w / 2 - cw / 2, m, W - cw - m); }
+    else if (t.y - g - ch >= m) { y = t.y - g - ch; x = clamp(t.x + t.w / 2 - cw / 2, m, W - cw - m); }
+    else if (t.x - g - cw >= m) { x = t.x - g - cw; y = clamp(t.y + t.h / 2 - ch / 2, m, H - ch - m); }
+    else { x = clamp(W - cw - m, m, W); y = H - ch - m; }
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+  }
+  fab.addEventListener('click', function () { if (open) endTour(); else startTour(); });
+  window.addEventListener('resize', placeTour);
+  window.addEventListener('scroll', function () { if (open) placeTour(); }, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); endTour(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (tn < STEPS.length - 1) goTour(tn + 1); else endTour(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTour(tn - 1); }
+    if (e.key === 'Tab') { var f = card.querySelectorAll('button:not([disabled])'); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  }, true);
+
+  /* Invitación la primera vez */
+  var hint = null;
+  function closeHint() { if (hint && hint.parentNode) hint.parentNode.removeChild(hint); hint = null; }
+  if (!store('coreTourSeen')) {
+    setTimeout(function () {
+      if (open || document.body.classList.contains('searching')) return;
+      hint = document.createElement('div'); hint.className = 'help-hint'; hint.setAttribute('role', 'status');
+      hint.innerHTML = '<b>¿Primera vez aquí?</b><span>Te muestro la guía en un minuto. Y si algo no se entiende, haz clic derecho para enviar feedback.</span><div class="row"><button type="button" class="pri" data-h="go">Empezar recorrido</button><button type="button" data-h="no">Ahora no</button></div>';
+      document.body.appendChild(hint);
+      hint.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-h]'); if (!b) return;
+        store('coreTourSeen', '1');
+        if (b.dataset.h === 'go') startTour(); else closeHint();
+      });
+    }, 1400);
+  }
+
+  /* ---------- Feedback con clic derecho ---------- */
+  var TO = 'cesar.sandinozreik@giz.de';
+  var menu = null, zone = null, flashEl = null;
+  var TAB = {}; document.querySelectorAll('.tab[data-view]').forEach(function (t) { TAB[t.dataset.view] = t.textContent.trim(); });
+  function txt(el, n) { return el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, n || 120) : ''; }
+  function zoneOf(el) {
+    var parts = [], view = el.closest('.view');
+    if (view) parts.push('Sección: ' + (TAB[view.id] || view.id));
+    else if (el.closest('.topbar,.tabbar')) parts.push('Barra superior y pestañas');
+    else if (el.closest('footer')) parts.push('Pie de página');
+    if (el.closest('#twin, #flowmap, #casePicker, .tut-head')) {
+      var tt = document.getElementById('tutTitle'), step = document.querySelector('#twin .t-ctop span'), h = document.querySelector('#twin .t-coach h4');
+      parts.push('Tutorial: ' + txt(tt) + (step ? ' · ' + txt(step) : '') + (h ? ' (“' + txt(h) + '”)' : ''));
+    } else {
+      var faq = el.closest('.faq-item'), rec = el.closest('.rec'), tr = el.closest('tr'), sec = el.closest('section, details');
+      if (faq) parts.push('Pregunta: ' + txt(faq.querySelector('.faq-q span')));
+      else if (rec) parts.push('Tipo de documento: ' + txt(rec.querySelector('.nm'), 160));
+      else if (sec) { var lab = sec.querySelector('.section-label, summary, .page-title'); if (lab) parts.push('Bloque: ' + txt(lab, 90)); }
+      if (tr && !faq && !rec) parts.push('Fila: ' + txt(tr, 120));
+    }
+    var snip = txt(el, 160);
+    return { label: parts.join(' › ') || 'Página general', snippet: snip, hash: view ? '#' + view.id : '' };
+  }
+  function flash(el) {
+    if (flashEl) flashEl.classList.remove('fb-zone-flash');
+    flashEl = el.closest('.task, .card, .faq-item, .rec, .tl-card, .t-win, .flowmap, .tree, .light, .callout, tr, .flow-step, section, details') || el;
+    flashEl.classList.add('fb-zone-flash');
+  }
+  function unflash() { if (flashEl) flashEl.classList.remove('fb-zone-flash'); flashEl = null; }
+  function closeMenu() { if (menu && menu.parentNode) menu.parentNode.removeChild(menu); menu = null; }
+  document.addEventListener('contextmenu', function (e) {
+    if (e.shiftKey || open) return;
+    var t = e.target;
+    if (t.closest('input, textarea, select, [contenteditable], .fb-back, video')) return;
+    e.preventDefault(); closeMenu(); closeHint();
+    zone = zoneOf(t); flash(t);
+    menu = document.createElement('div'); menu.className = 'fb-menu'; menu.setAttribute('role', 'menu');
+    menu.innerHTML = '<button type="button" role="menuitem" data-m="fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Enviar feedback sobre esta zona</button>'
+      + '<button type="button" role="menuitem" data-m="tour"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg>Recorrido guiado</button>'
+      + '<small>Shift + clic derecho: menú normal del navegador</small>';
+    document.body.appendChild(menu);
+    var mw = menu.offsetWidth, mh = menu.offsetHeight;
+    menu.style.left = clamp(e.clientX, 6, window.innerWidth - mw - 6) + 'px';
+    menu.style.top = clamp(e.clientY, 6, window.innerHeight - mh - 6) + 'px';
+    menu.querySelector('button').focus();
+    menu.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-m]'); if (!b) return;
+      var m = b.dataset.m; closeMenu();
+      if (m === 'fb') openFeedback(); else { unflash(); startTour(); }
+    });
+  });
+  document.addEventListener('click', function (e) { if (menu && !menu.contains(e.target)) { closeMenu(); unflash(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) { closeMenu(); unflash(); } });
+  window.addEventListener('scroll', function () { if (menu) { closeMenu(); unflash(); } }, { passive: true });
+
+  var TYPES = [
+    ['error', 'Error o dato incorrecto', 'Ej.: “El plazo dice 31 de marzo, pero la central comunicó otra fecha.”', 'Ej.: “Cambiar la fecha a la del correo de Information Management del 2 de diciembre.”'],
+    ['confuso', 'No se entiende', 'Ej.: “En el paso 8 no queda claro qué categoría usar para una minuta con socios.”', 'Ej.: “Agregar un ejemplo de minuta en el buscador.”'],
+    ['falta', 'Falta información', 'Ej.: “No encuentro qué hacer con las facturas de un evento.”', 'Ej.: “Sumar un caso sobre documentos de eventos con pagos.”'],
+    ['idea', 'Sugerencia', 'Ej.: “Sería útil poder filtrar el buscador por proyecto.”', 'Ej.: “Un filtro por proyecto en la lista de tipos.”'],
+    ['tecnico', 'No funciona', 'Ej.: “En el celular, el botón Siguiente queda tapado.” Indica navegador y equipo.', 'Ej.: “Que el globo no tape el botón en pantallas chicas.”'],
+    ['otro', 'Otro', 'Cuéntame con tus palabras qué viste.', '¿Qué cambiarías?']
+  ];
+  var back = null, fType = null;
+  function openFeedback() {
+    lastFocus = document.activeElement;
+    var saved = {}; try { saved = JSON.parse(store('coreFbUser') || '{}') || {}; } catch (e) { saved = {}; }
+    back = document.createElement('div'); back.className = 'fb-back';
+    back.innerHTML = '<form class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="fbT" novalidate>'
+      + '<h3 id="fbT">Enviar feedback sobre la guía</h3><p class="lead">Llega a César Sandino (' + TO + '). Un buen feedback dice dónde, qué pasó y qué propones.</p>'
+      + '<div class="fb-zone"><b>Zona</b><span id="fbZone">' + esc(zone.label) + '</span>' + (zone.snippet ? '<br><span style="color:var(--ink-mute)">Texto cercano: “' + esc(zone.snippet) + '”</span>' : '') + '</div>'
+      + '<div class="fb-f"><label>Tipo de comentario</label><div class="fb-types" id="fbTypes">' + TYPES.map(function (t) { return '<button type="button" aria-pressed="false" data-ty="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div></div>'
+      + '<div class="fb-f"><label for="fbWhat">¿Qué pasó o qué viste? <span>(obligatorio)</span></label><textarea id="fbWhat" required></textarea><span class="hint">Sé concreto: cita el texto, el paso o el dato que te llamó la atención.</span></div>'
+      + '<div class="fb-f"><label for="fbWhy">¿Qué intentabas hacer? <span>(opcional)</span></label><input id="fbWhy" type="text" placeholder="Ej.: archivar el informe final de un taller del proyecto"></div>'
+      + '<div class="fb-f"><label for="fbIdea">¿Qué propones? <span>(opcional, pero ayuda mucho)</span></label><textarea id="fbIdea" style="min-height:60px"></textarea></div>'
+      + '<div class="fb-row"><div class="fb-f"><label for="fbName">Nombre <span>(opcional)</span></label><input id="fbName" type="text" autocomplete="name" value="' + esc(saved.n || '') + '"></div>'
+      + '<div class="fb-f"><label for="fbMail">Tu correo <span>(para responderte)</span></label><input id="fbMail" type="email" autocomplete="email" placeholder="nombre.apellido@giz.de" value="' + esc(saved.m || '') + '"></div></div>'
+      + '<div class="fb-f"><label for="fbProj">Proyecto <span>(opcional)</span></label><input id="fbProj" type="text" placeholder="Ej.: D4R, PEC, Care Economy" value="' + esc(saved.p || '') + '"></div>'
+      + '<div class="fb-quality" aria-live="polite"><b id="fbQL">Calidad del feedback</b><div class="fb-meter"><div id="fbQM"></div></div><ul id="fbQ"></ul></div>'
+      + '<p class="fb-msg" id="fbMsg" role="status"></p>'
+      + '<div class="fb-actions"><button type="button" class="sec" data-f="cancel">Cancelar</button><button type="button" class="sec" data-f="copy">Copiar texto</button><button type="submit" class="pri" id="fbGo">Generar correo (.eml)</button></div></form>';
+    document.body.appendChild(back);
+    fType = null;
+    var form = back.querySelector('form');
+    form.addEventListener('input', quality);
+    back.querySelector('#fbTypes').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ty]'); if (!b) return;
+      fType = b.dataset.ty;
+      back.querySelectorAll('#fbTypes button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var t = TYPES.filter(function (x) { return x[0] === fType; })[0];
+      back.querySelector('#fbWhat').placeholder = t[2]; back.querySelector('#fbIdea').placeholder = t[3];
+      quality();
+    });
+    back.addEventListener('click', function (e) {
+      if (e.target === back) closeFeedback();
+      var b = e.target.closest('[data-f]'); if (!b) return;
+      if (b.dataset.f === 'cancel') closeFeedback();
+      if (b.dataset.f === 'copy') copyText();
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); makeEml(); });
+    back.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeFeedback(); }
+      if (e.key === 'Tab') { var f = form.querySelectorAll('button:not([disabled]), input, textarea'); var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    });
+    quality();
+    back.querySelector('#fbTypes button').focus();
+  }
+  function closeFeedback() { if (back && back.parentNode) back.parentNode.removeChild(back); back = null; unflash(); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function val(id) { var el = back && back.querySelector('#' + id); return el ? el.value.trim() : ''; }
+  function quality() {
+    var what = val('fbWhat'), mail = val('fbMail');
+    var checks = [
+      [!!fType, 'Elegiste el tipo de comentario'],
+      [what.length >= 25, 'Describes qué pasó (al menos una frase)'],
+      [/["“”«]|\bpaso\b|\d|campo|categor|secci|bot[oó]n|tabla|fecha/i.test(what), 'Citas algo concreto: un texto, un paso, un campo o una fecha'],
+      [val('fbIdea').length >= 10, 'Propones un cambio o una solución'],
+      [/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail), 'Dejas tu correo para responderte']
+    ];
+    var score = checks.filter(function (c) { return c[0]; }).length;
+    var lvl = score <= 2 ? ['Básico', 'var(--red-fg)'] : score <= 3 ? ['Bueno', 'var(--amber-fg)'] : ['Excelente', 'var(--green-fg)'];
+    back.querySelector('#fbQL').textContent = 'Calidad del feedback: ' + lvl[0];
+    var m = back.querySelector('#fbQM'); m.style.width = (score / checks.length * 100) + '%'; m.style.background = lvl[1];
+    back.querySelector('#fbQ').innerHTML = checks.map(function (c) { return '<li class="' + (c[0] ? 'ok' : '') + '">' + c[1] + '</li>'; }).join('');
+    back.querySelector('#fbGo').disabled = !(fType && what.length >= 10);
+  }
+  function compose() {
+    var t = TYPES.filter(function (x) { return x[0] === fType; })[0] || ['otro', 'Otro'];
+    var subject = '[Guía CORE] ' + t[1] + ' · ' + zone.label.split(' › ')[0].replace('Sección: ', '');
+    var lines = [
+      'Hola César,', '',
+      'Te dejo un comentario sobre la guía CORE del Clúster CEPAL-DEK.', '',
+      'Tipo: ' + t[1],
+      'Zona: ' + zone.label,
+      zone.snippet ? 'Texto cercano: "' + zone.snippet + '"' : '',
+      'Enlace: ' + location.href.split('#')[0] + zone.hash, '',
+      'Qué pasó o qué vi:', val('fbWhat'), ''
+    ];
+    if (val('fbWhy')) lines.push('Qué intentaba hacer:', val('fbWhy'), '');
+    if (val('fbIdea')) lines.push('Qué propongo:', val('fbIdea'), '');
+    lines.push('Saludos,', [val('fbName'), val('fbProj') ? '(' + val('fbProj') + ')' : ''].filter(Boolean).join(' ') || '(sin nombre)', val('fbMail'), '',
+      '---', 'Navegador: ' + navigator.userAgent, 'Pantalla: ' + window.innerWidth + 'x' + window.innerHeight, 'Fecha: ' + new Date().toLocaleString('es-CL'));
+    return { subject: subject, body: lines.filter(function (l, i, a) { return !(l === '' && a[i - 1] === ''); }).join('\r\n') };
+  }
+  function b64(s) { var b = btoa(unescape(encodeURIComponent(s))); return b.replace(/.{1,76}/g, '$&\r\n').trim(); }
+  function remember() { store('coreFbUser', JSON.stringify({ n: val('fbName'), m: val('fbMail'), p: val('fbProj') })); }
+  function msg(t, cls) { var m = back.querySelector('#fbMsg'); m.className = 'fb-msg ' + (cls || ''); m.textContent = t; }
+  function makeEml() {
+    var mail = val('fbMail');
+    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { msg('Revisa tu correo: parece incompleto.', 'err'); back.querySelector('#fbMail').focus(); return; }
+    var c = compose(), d = new Date();
+    var eml = ['To: ' + TO,
+      mail ? 'Reply-To: ' + mail : null,
+      'Subject: =?UTF-8?B?' + btoa(unescape(encodeURIComponent(c.subject))) + '?=',
+      'X-Unsent: 1', 'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(c.body), ''].filter(function (l) { return l !== null; }).join('\r\n');
+    var stamp = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '_' + ('0' + d.getHours()).slice(-2) + ('0' + d.getMinutes()).slice(-2);
+    try {
+      var url = URL.createObjectURL(new Blob([eml], { type: 'message/rfc822' }));
+      var a = document.createElement('a'); a.href = url; a.download = 'Feedback guia CORE ' + stamp + '.eml';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      remember();
+      msg('Listo: se descargó el correo. Ábrelo (se abre como borrador en Outlook), revísalo y pulsa Enviar. ¡Gracias!', 'ok');
+      var actions = back.querySelector('.fb-actions');
+      if (!actions.querySelector('[data-f="mailto"]')) {
+        var l = document.createElement('a'); l.className = 'sec'; l.setAttribute('data-f', 'mailto');
+        l.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.body.slice(0, 1600));
+        l.textContent = '¿No se abrió? Usar mi correo'; actions.insertBefore(l, actions.firstChild);
+      }
+    } catch (err) {
+      msg('Tu navegador no permitió la descarga. Usa “Copiar texto” y pégalo en un correo a ' + TO + '.', 'err');
+    }
+  }
+  function copyText() {
+    var c = compose(), s = 'Para: ' + TO + '\r\nAsunto: ' + c.subject + '\r\n\r\n' + c.body;
+    var done = function () { msg('Texto copiado. Pégalo en un correo nuevo a ' + TO + '.', 'ok'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, fallback); else fallback();
+    function fallback() { var ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { msg('No se pudo copiar automáticamente.', 'err'); } ta.remove(); }
+  }
+})();
+
 </script>
 
 </body>
