@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2231.5%22 fill=%22%23fff%22/%3E%3Cg fill=%22%23C8102E%22%3E%3Cpath id=%22s%22 d=%22M32.0 2.0L34.1 2.5L36.1 3.1L38.0 3.9L39.8 4.8L41.5 5.8L43.2 6.9L44.7 8.1L46.1 9.4L47.4 10.8L48.6 12.2L49.6 13.7L50.5 15.3L51.3 16.9L52.0 18.5L52.5 20.2L52.9 21.8L53.2 23.4L53.3 25.1L53.4 26.7L53.3 28.2L53.1 29.8L52.7 31.3L52.3 32.7L51.8 34.1L51.2 35.4L50.5 36.6L49.7 37.8L48.9 38.8L48.0 39.8L47.1 40.7L46.1 41.5L45.0 42.2L44.0 42.8L42.9 43.3L41.8 43.7L40.7 44.0L39.7 44.3L38.6 44.4L37.5 44.4L36.5 44.4L35.5 44.3L34.6 44.1L33.7 43.8L32.8 43.5L32.0 43.1L31.3 42.7L30.6 42.2L30.0 41.6L29.4 41.1L28.9 40.5L29.3 39.5L29.8 39.8L30.3 40.1L30.8 40.4L31.4 40.7L32.0 40.9L32.6 41.1L33.3 41.2L34.0 41.3L34.7 41.4L35.4 41.4L36.1 41.3L36.9 41.2L37.6 41.0L38.4 40.8L39.1 40.5L39.9 40.1L40.6 39.7L41.3 39.2L42.0 38.7L42.6 38.1L43.2 37.5L43.8 36.8L44.3 36.0L44.8 35.2L45.2 34.3L45.6 33.4L45.9 32.5L46.1 31.5L46.3 30.5L46.4 29.5L46.4 28.4L46.3 27.3L46.2 26.3L46.0 25.2L45.7 24.1L45.3 23.0L44.8 22.0L44.3 20.9L43.7 19.9L42.9 19.0L42.2 18.0L41.3 17.1L40.3 16.3L39.3 15.5L38.2 14.8L37.1 14.2L35.9 13.7L34.6 13.2L33.3 12.8L32.0 12.5Z%22/%3E%3Cuse href=%22%23s%22 transform=%22rotate%28120 32 32%29%22/%3E%3Cuse href=%22%23s%22 transform=%22rotate%28240 32 32%29%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --giz-red:#D0111C;
@@ -732,6 +732,225 @@
   .tree-hit:focus-visible{outline:3px solid #1F2328;outline-offset:2px;}
   @media(prefers-reduced-motion:reduce){.tz-row.cur .tz-node{animation:none;}.tz-leaf.on{transform:none;}}
 
+  /* =====================================================================
+     v3 · Capa visual moderna (va al final: sobrescribe estilos base)
+     Idea: noche + rojo GIZ. Superficies blancas redondeadas sobre gris
+     claro, bandas oscuras con trama de puntos, acentos en degradado rojo.
+     ===================================================================== */
+  :root{
+    --giz-red:#D0111C;--giz-red-dark:#A50E17;--accent2:#F0453A;
+    --grad:linear-gradient(135deg,#D0111C 0%,#F0453A 100%);
+    --night:#0F151D;--night2:#1B2532;
+    --page-bg:#EEF0F3;--border:#E6E8EB;--border-strong:#D3D7DC;
+    --ink:#141B24;--ink-soft:#56616C;--ink-mute:#8A939C;
+    --radius:14px;--shadow:0 1px 2px rgba(15,21,29,.05),0 6px 20px -10px rgba(15,21,29,.12);
+    --shadow-hi:0 18px 40px -18px rgba(15,21,29,.28);
+  }
+  body{font-size:15px;background:var(--page-bg);-webkit-font-smoothing:antialiased;}
+  main{padding:34px 0 70px;}
+
+  /* Barra superior y pestañas: fijas, translúcidas */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(15,21,29,.06);}
+  .topbar-title{font-weight:700;letter-spacing:-.01em;}
+  .search{border-radius:12px;background:#F3F4F6;border-color:transparent;padding:9px 14px;}
+  .search:focus-within{background:#fff;border-color:var(--ink);box-shadow:0 0 0 4px rgba(20,27,36,.08);}
+  .lang-sw{border-radius:12px;border-color:transparent;background:#F3F4F6;padding:3px;gap:2px;}
+  .lang-sw button{border-radius:9px;background:transparent;min-height:30px;}
+  .lang-sw button+button{border-left:0;}
+  .lang-sw button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 2px 6px rgba(15,21,29,.25);}
+  .tabbar{position:sticky;top:57px;z-index:39;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(15,21,29,.06);}
+  @media(max-width:760px){.tabbar{position:static;}.topbar{position:static;}}
+  .tabbar-inner{gap:6px;padding-top:9px;padding-bottom:9px;}
+  .tab{padding:8px 15px;border-radius:999px;border-bottom:0;font-weight:600;color:var(--ink-soft);transition:background .15s,color .15s;}
+  .tab:hover:not(.active){background:#F0F1F3;color:var(--ink);}
+  .tab.active{background:var(--ink);color:#fff;box-shadow:0 4px 12px -4px rgba(15,21,29,.45);}
+
+  /* Tipografía */
+  h1.page-title{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0 0 8px;}
+  .page-sub{font-size:16px;max-width:760px;margin-bottom:30px;}
+  .section-label{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;}
+  .section-sub{font-size:14.5px;max-width:780px;}
+  section{margin-bottom:52px;}
+  .read-time,.updated-pill{border-radius:999px;}
+  .crumb-note{font-size:12.5px;}
+
+  /* Hero oscuro del inicio */
+  .hero{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(120% 120% at 0% 0%,#26364A 0%,var(--night) 58%);color:#E8EDF2;padding:38px 40px 36px;margin:0 0 30px;box-shadow:var(--shadow-hi);}
+  .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;}
+  .hero::after{content:'';position:absolute;right:-90px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(240,69,58,.35),transparent 65%);pointer-events:none;}
+  .hero>*{position:relative;z-index:1;}
+  .hero .hero-k{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FF8A7A;margin:0 0 10px;}
+  .hero .hero-k::before{content:'';width:22px;height:22px;border-radius:50%;background:conic-gradient(#F0453A 0 30%,transparent 0 33%,#F0453A 0 63%,transparent 0 66%,#F0453A 0 96%,transparent 0);-webkit-mask:radial-gradient(circle,transparent 4px,#000 5px);mask:radial-gradient(circle,transparent 4px,#000 5px);}
+  .hero h1.page-title{color:#fff;font-size:clamp(32px,3.6vw,46px);max-width:760px;}
+  .hero .page-sub{color:#B9C4D0;margin:0;font-size:17px;}
+
+  /* Superficies */
+  .card,.task,.light,.tl-card,.role-card,.case-col,.flowmap,.rec,.stat,.exec-summary,.faq-item,.callout,.video-disclosure,.session-feature,.ppt-disclosure{border-radius:var(--radius);}
+  .card,.task,.tl-card,.role-card,.case-col,.flowmap,.stat,.faq-item,.rec{border-color:var(--border);box-shadow:var(--shadow);}
+  .card:hover,.task:hover{transform:translateY(-3px);box-shadow:var(--shadow-hi);border-color:transparent;}
+  .card,.task{transition:transform .2s,box-shadow .2s,border-color .2s;}
+  .card-title{font-size:15px;font-weight:700;}
+  .task{padding:16px 18px;min-height:84px;}
+  .task b{font-size:14.5px;}
+  .task-ico{width:36px;height:36px;border-radius:11px;font-size:14px;}
+  .task-ico.au{background:#EEF0FF;color:#4F52B2;}
+  .task-ico.rm{background:var(--grad);color:#fff;}
+  .task-ico.mg{background:var(--ink);color:#fff;}
+  .task-ico.q{background:#FFF3D6;color:#9A6B00;}
+  .task-group h3{letter-spacing:.12em;font-size:11.5px;margin-bottom:10px;}
+
+  /* Resumen ejecutivo */
+  .exec-summary{border:0;box-shadow:var(--shadow);overflow:hidden;}
+  .exec-summary summary{font-size:17px;font-weight:800;letter-spacing:-.01em;}
+  .exec-summary .card{box-shadow:none;border-color:var(--border);}
+  .print-btn{border-radius:10px;}
+
+  /* Semáforo */
+  .light{border:0;box-shadow:var(--shadow);position:relative;overflow:hidden;padding-top:22px;}
+  .light::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;}
+  .light.g::before{background:linear-gradient(90deg,#16A34A,#4ADE80);}
+  .light.y::before{background:linear-gradient(90deg,#D97706,#FBBF24);}
+  .light.r::before{background:linear-gradient(90deg,#BE123C,#FB7185);}
+  .light-title{font-size:15px;font-weight:800;}
+
+  /* Tablas */
+  .ref-table{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;background:#fff;}
+  .ref-table th{background:#F6F7F9;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);}
+  .ref-table td,.ref-table th{padding:12px 16px;}
+  .ref-table tr:hover td{background:#FAFBFC;}
+  .cat-table{border-radius:var(--radius);box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;overflow:hidden;}
+  code{background:#F1F2F4;border-radius:6px;padding:1px 6px;font-size:.92em;}
+
+  /* Avisos */
+  .callout{border-radius:12px;border-left-width:4px;}
+
+  /* Flujo y cronograma */
+  .flow-step{border-radius:12px;}
+  .tl-item.now .tl-dot{background:var(--grad);box-shadow:0 0 0 6px rgba(208,17,28,.15);}
+  .tl-card{padding:16px 18px;}
+  .tl-title{font-weight:700;}
+
+  /* Botones y filtros tipo píldora */
+  .faq-cat,.role-btn,.subnav a{border-radius:999px;font-weight:600;transition:all .15s;}
+  .faq-cat.active,.role-btn.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .subnav a:hover{border-color:var(--ink);color:var(--ink);background:#fff;}
+  .faq-search,.finder-bar input,.finder-bar select{border-radius:12px;}
+  .faq-search:focus,.finder-bar input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(20,27,36,.08);}
+  .faq-item{background:#fff;}
+  .case-btn{border-radius:10px;}
+  .case-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .case-btn[aria-pressed="true"] small{color:#B9C4D0;}
+  .fm-node.cur{border-color:var(--giz-red);background:#fff;box-shadow:0 0 0 4px rgba(208,17,28,.14),0 8px 18px -10px rgba(208,17,28,.6);}
+  .fm-node{border-radius:10px;}
+  .t-win{border-radius:16px;box-shadow:var(--shadow-hi);}
+  .stat b{font-size:28px;font-weight:800;letter-spacing:-.02em;}
+  .verdict{border-radius:12px;}
+
+  /* Pie oscuro */
+  footer{background:var(--night);color:#B9C4D0;border-radius:18px;padding:22px 26px;margin-top:10px;border:0;}
+  footer a{color:#fff;}
+
+  /* Botón de ayuda */
+  .help-fab{background:var(--grad);box-shadow:0 10px 28px -6px rgba(208,17,28,.6);}
+  .tour-card,.fb-modal{border-radius:18px;}
+  .tour-nav .next,.fb-actions .pri,.help-hint button.pri{background:var(--ink);border-color:var(--ink);}
+  .tour-dots i.on{background:var(--giz-red);}
+
+  /* ===== Árbol de decisión (versión mapa oscuro + preguntas) ===== */
+  .tree{padding:0;border:0;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-hi);background:#fff;}
+  .tp{display:grid;grid-template-columns:400px minmax(0,1fr);min-height:600px;}
+  @media(max-width:900px){.tp{grid-template-columns:1fr;}}
+  .tp-map{position:relative;background:radial-gradient(120% 80% at 0% 0%,#22303F 0%,var(--night) 60%);color:#E8EDF2;padding:30px 30px 70px;overflow:hidden;}
+  .tp-map::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;}
+  .tp-mh{position:relative;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px;font-size:12px;color:#8A97A6;}
+  .tp-mh b{letter-spacing:.14em;text-transform:uppercase;}
+  .tp-st{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px;min-height:80px;}
+  .tp-rail{position:relative;display:flex;justify-content:center;}
+  .tp-seg{position:absolute;top:46px;bottom:-4px;width:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;}
+  .tp-seg i{position:absolute;inset:0;background:linear-gradient(180deg,#D0111C,#FF5A3C);transform:scaleY(0);transform-origin:top;transition:transform .55s cubic-bezier(.6,.1,.2,1);}
+  .tp-st:last-child .tp-seg{display:none;}
+  .tp-st.pass .tp-seg i{transform:scaleY(1);}
+  .tp-orb{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 15px var(--sans);color:#5E6B7A;border:1.5px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.02);transition:all .45s;padding:0;}
+  button.tp-orb{cursor:pointer;}
+  button.tp-orb:hover{transform:scale(1.06);}
+  .tp-st.cur .tp-orb{color:#fff;border:2px solid #FF5A3C;background:rgba(208,17,28,.18);animation:tpping 1.6s infinite;}
+  .tp-st.done .tp-orb{color:#fff;border:0;background:linear-gradient(135deg,#D0111C,#FF5A3C);box-shadow:0 6px 20px rgba(208,17,28,.45);}
+  @keyframes tpping{0%{box-shadow:0 0 0 0 rgba(255,90,60,.55)}80%,100%{box-shadow:0 0 0 16px rgba(255,90,60,0)}}
+  .tp-orb:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+  .tp-txt{padding-top:11px;min-width:0;}
+  .tp-q{font-size:14.5px;font-weight:600;color:#5E6B7A;transition:color .3s;}
+  .tp-st.cur .tp-q{color:#fff;}
+  .tp-st.done .tp-q{color:#C9D2DC;}
+  .tp-chip{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:3px 10px;border-radius:20px;animation:tpin .4s;}
+  @keyframes tpin{from{opacity:0;transform:translateX(-8px)}}
+  .tp-out{display:flex;align-items:center;margin-top:10px;animation:tpin .4s .2s both;}
+  .tp-arm{height:3px;width:34px;border-radius:3px;background:linear-gradient(90deg,#FF5A3C,var(--lc));box-shadow:0 0 10px var(--lc);}
+  .tp-leaf{margin-left:4px;padding:8px 14px;border-radius:12px;font-weight:800;font-size:13.5px;color:#0F151D;background:var(--lc);box-shadow:0 10px 30px -6px var(--lc);animation:tppop .55s cubic-bezier(.2,1.6,.4,1) .35s both;}
+  @keyframes tppop{from{transform:scale(.4);opacity:0}}
+  .k-ok{--lc:#22C55E}.k-mid{--lc:#F5B014}.k-no{--lc:#F43F5E}.k-unit{--lc:#94A3B8}
+  .tp-legend{position:absolute;left:30px;right:30px;bottom:22px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:#8A97A6;}
+  .tp-legend span{white-space:nowrap;}
+  .tp-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;}
+  .tp-ask{padding:38px 46px 34px;display:flex;flex-direction:column;min-width:0;}
+  @media(max-width:700px){.tp-ask{padding:24px 20px;}}
+  .tp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px;}
+  .tp-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;}
+  .tp-brand i{width:24px;height:24px;border-radius:50%;background:conic-gradient(#D0111C 0 30%,transparent 0 33%,#D0111C 0 63%,transparent 0 66%,#D0111C 0 96%,transparent 0);-webkit-mask:radial-gradient(circle,transparent 4px,#000 5px);mask:radial-gradient(circle,transparent 4px,#000 5px);}
+  .tp-count{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:var(--ink-soft);}
+  .tp-count b{font-size:30px;color:var(--ink);letter-spacing:-.02em;}
+  .tp-prog{height:4px;border-radius:4px;background:var(--border);overflow:hidden;margin:-14px 0 34px;}
+  .tp-prog i{display:block;height:100%;background:linear-gradient(90deg,#D0111C,#FF5A3C);transition:width .5s cubic-bezier(.6,.1,.2,1);}
+  .tp-card{animation:tpslide .5s cubic-bezier(.2,.8,.2,1);}
+  @keyframes tpslide{from{opacity:0;transform:translateY(16px)}}
+  .tp-eye{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--giz-red);}
+  .tp-card h3{margin:10px 0 12px;font-size:clamp(26px,2.6vw,34px);line-height:1.15;letter-spacing:-.025em;max-width:640px;}
+  .tp-help{margin:0 0 28px;color:var(--ink-soft);font-size:15.5px;max-width:580px;}
+  .tp-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:660px;}
+  @media(max-width:600px){.tp-opts{grid-template-columns:1fr;}}
+  .tp-opt{position:relative;text-align:left;border:1.5px solid var(--border);background:#fff;border-radius:16px;padding:18px 18px 16px;cursor:pointer;font:inherit;color:inherit;transition:transform .2s,border-color .2s,box-shadow .2s;}
+  .tp-opt:hover{transform:translateY(-3px);border-color:var(--giz-red);box-shadow:0 14px 30px -12px rgba(208,17,28,.35);}
+  .tp-opt:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+  .tp-opt .ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:12px;}
+  .tp-opt.y .ic{background:#FDE8EA;color:var(--giz-red);}
+  .tp-opt.n .ic{background:#EEF0F3;color:var(--ink);}
+  .tp-opt b{display:block;font-size:16.5px;}
+  .tp-opt small{display:block;margin-top:3px;color:var(--ink-soft);font-size:13px;}
+  .tp-opt kbd{position:absolute;top:14px;right:14px;font:700 11px var(--sans);color:#9AA3AA;border:1px solid var(--border);border-radius:6px;padding:2px 7px;}
+  .tp-search{max-width:660px;}
+  .tp-search input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--border-strong);font:16px var(--sans);color:var(--ink);}
+  .tp-search input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(20,27,36,.08);}
+  .tp-hits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 16px;max-height:290px;overflow:auto;padding:2px;}
+  @media(max-width:700px){.tp-hits{grid-template-columns:1fr;}}
+  .tp-hit{text-align:left;border:1.5px solid var(--border);border-radius:14px;background:#fff;padding:11px 14px;cursor:pointer;font:600 13.5px var(--sans);color:var(--ink);transition:border-color .15s,transform .15s;}
+  .tp-hit:hover{border-color:var(--giz-red);transform:translateY(-2px);}
+  .tp-hit small{display:block;font-weight:400;font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .tp-hit small b{color:var(--ink);font-weight:700;}
+  .tp-none{min-height:46px;padding:0 18px;border-radius:12px;border:1.5px dashed var(--border-strong);background:#fff;font:600 14px var(--sans);color:var(--ink-soft);cursor:pointer;}
+  .tp-none:hover{border-color:var(--ink);color:var(--ink);}
+  .tp-res{border-radius:20px;padding:28px 30px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 24px 50px -20px var(--a);max-width:680px;position:relative;overflow:hidden;}
+  .tp-res::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);}
+  .tp-res.ok{--a:#15803D;--b:#22C55E}.tp-res.mid{--a:#B45309;--b:#F59E0B}.tp-res.no{--a:#BE123C;--b:#F43F5E}.tp-res.unit{--a:#334155;--b:#64748B}
+  .tp-res .tp-eye{color:rgba(255,255,255,.8);}
+  .tp-res h3{color:#fff;margin:8px 0 10px;}
+  .tp-res p{margin:0;font-size:15.5px;opacity:.95;max-width:540px;position:relative;z-index:1;}
+  .tp-terms{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;position:relative;z-index:1;}
+  .tp-terms span{background:rgba(15,21,29,.85);border-radius:10px;padding:7px 12px;font-weight:700;font-size:14.5px;}
+  .tp-terms span i{font-style:normal;font-size:10.5px;letter-spacing:.08em;color:#FFD84A;margin-right:8px;}
+  .tp-terms span.lite{background:rgba(255,255,255,.2);}
+  .tp-more{max-width:680px;margin-top:16px;}
+  .tp-more>summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--ink);padding:6px 0;}
+  .tp-more .rec-body{padding:10px 0 0;}
+  .tp-bottom{display:flex;gap:10px;margin-top:auto;padding-top:28px;flex-wrap:wrap;}
+  .tp-ghost{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font:600 13.5px var(--sans);cursor:pointer;color:var(--ink);}
+  .tp-ghost:hover{border-color:var(--ink);}
+  .tp-ghost.dark{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .tp-ghost:focus-visible,.tp-hit:focus-visible,.tp-none:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+  @media(prefers-reduced-motion:reduce){.tp *{animation:none!important;transition:none!important}}
+  html{scroll-padding-top:130px;}
+  .view>section:first-child>.section-label:first-child{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:8px;}
+  .view>section:first-child>.section-label:first-child+.section-sub{font-size:16px;margin-bottom:26px;}
+  .task b{color:var(--ink);}
+
 </style>
 </head>
 <body>
@@ -768,8 +987,11 @@
 <main>
 <!-- ================= INICIO ================= -->
 <div class="wrap view on" id="inicio">
+<div class="hero">
+<span class="hero-k">CORE · Records Management</span>
 <h1 class="page-title" data-i18n="v8">CORE en el Clúster CEPAL-DEK</h1>
 <p class="page-sub" data-i18n="v9">Qué tienen que hacer los proyectos en sus salas CORE, paso a paso. Elige lo que necesitas hacer hoy.</p>
+</div>
 <section>
 <div class="task-group">
 <h3 data-i18n="v10">Si subes y archivas documentos (autor/a)</h3>
@@ -1508,9 +1730,9 @@ window.coreLang = (function () { try { return localStorage.getItem('coreLang') |
     if (r.o === 'X') return '<div class="verdict no"><b>' + L(T.v.X.b) + '</b><p>' + esc(note || '') + '</p></div>';
     return '<div class="verdict mid"><b>' + L(T.v.C.b) + '</b><p>' + esc(note || '') + '</p></div>';
   }
-  function recBody(r) {
+  function recBody(r, noV) {
     var c = r.c == null ? null : CATS[r.c], note = tx(NOTES, r.n);
-    var h = '<div class="rec-body"><div class="full">' + verdictFor(r) + '</div>';
+    var h = '<div class="rec-body">' + (noV ? '' : '<div class="full">' + verdictFor(r) + '</div>');
     if (c) {
       h += '<div class="full term-row"><span class="k">' + L(T.k.term) + '</span><span class="terms">' + deTerm(c) + '<span class="en-term"><span>EN</span>' + esc(c[4]) + '</span><span class="es-term"><span>ES</span>' + esc(c[2]) + '</span></span></div>';
       h += '<div><span class="k">' + L(T.k.cat) + '</span>' + catPath(c) + '</div>';
@@ -1572,102 +1794,127 @@ window.coreLang = (function () { try { return localStorage.getItem('coreLang') |
   }
   if (cIn) { cIn.addEventListener('input', runCats); cCol.addEventListener('change', runCats); runCats(); }
 
-  /* ---- Árbol de decisión visual ---- */
+  /* ---- Árbol de decisión: mapa oscuro (izquierda) + preguntas (derecha) ---- */
+  function t(es, en, de) { return { es: es, en: en, de: de }; }
   var Q = {
-    q1: { n: 1, s: { es: '¿Versión final?', en: 'Final version?', de: 'Finale Version?' }, q: { es: '¿Es la versión final?', en: 'Is it the final version?', de: 'Ist es die finale Version?' }, h: { es: 'O el proceso al que pertenece ya terminó: el evento se hizo, el informe se envió, el producto se aprobó.', en: 'Or its process has ended: the event took place, the report was sent, the product was approved.', de: 'Oder der zugehörige Prozess ist abgeschlossen: Die Veranstaltung fand statt, der Bericht wurde versandt, das Produkt abgenommen.' },
-      yes: { es: 'Sí, es final', en: 'Yes, it is final', de: 'Ja, final' }, no: { es: 'No, todavía se trabaja', en: 'No, still in progress', de: 'Nein, noch in Arbeit' }, y: 'q2', x: 'rDraft', exitOn: 'no' },
-    q2: { n: 2, s: { es: '¿Ya en otro sistema?', en: 'Already in another system?', de: 'Schon in anderem System?' }, q: { es: '¿Ya está guardado en otro sistema con función de archivo?', en: 'Is it already stored in another system with an archive function?', de: 'Liegt es schon in einem anderen System mit Archivfunktion?' }, h: { es: 'SAP S/4HANA, MIRAI, Concur, VMS, WinPaccs (contabilidad del proyecto) o el archivo en papel de otra unidad.', en: 'SAP S/4HANA, MIRAI, Concur, VMS, WinPaccs (project accounting) or another unit’s paper archive.', de: 'SAP S/4HANA, MIRAI, Concur, VMS, WinPaccs (Projektbuchhaltung) oder das Papierarchiv einer anderen Einheit.' },
-      yes: { es: 'Sí', en: 'Yes', de: 'Ja' }, no: { es: 'No', en: 'No', de: 'Nein' }, y: 'rOther', x: 'q3', exitOn: 'yes' },
-    q3: { n: 3, s: { es: '¿Lo firmó otra unidad?', en: 'Signed by another unit?', de: 'Von anderer Einheit unterzeichnet?' }, q: { es: '¿Es un contrato, una compra o un grant que firmó otra unidad?', en: 'Is it a contract, purchase or grant signed by another unit?', de: 'Ist es ein Vertrag, eine Beschaffung oder ein Zuschuss, den eine andere Einheit unterzeichnet hat?' }, h: { es: 'Por ejemplo, un contrato de consultoría o un grant agreement tramitado por la Agencia o la UDS. El producto que entrega la consultora es otra cosa: ese sí es del proyecto.', en: 'For example, a consultancy contract or a grant agreement handled by the Agency or Service Unit. The consultant’s deliverable is different: that belongs to the project.', de: 'Zum Beispiel ein Beratungsvertrag oder Grant Agreement, das die Agentur oder Service Unit abgewickelt hat (Leistungsvertrag, Zuschussvertrag). Das gelieferte Produkt ist etwas anderes: Das gehört dem Projekt.' },
-      yes: { es: 'Sí, lo firmó Agencia / UDS / Sede', en: 'Yes, signed by Agency / SU / Head Office', de: 'Ja, Agentur / SU / Zentrale' }, no: { es: 'No, es del proyecto', en: 'No, it is the project’s', de: 'Nein, gehört dem Projekt' }, y: 'rUnit', x: 'q4', exitOn: 'yes' },
-    q4: { n: 4, s: { es: '¿Tipo en la lista oficial?', en: 'Type on the official list?', de: 'Art auf der offiziellen Liste?' }, q: { es: '¿Qué tipo de documento es?', en: 'What type of document is it?', de: 'Welche Dokumentart ist es?' }, h: { es: 'Búscalo en la lista oficial de records de proyectos (225 tipos). Escribe en español, inglés o alemán: Bericht, TN-Liste, Gutachten…', en: 'Look it up in the official list of project records (225 types). Type in Spanish, English or German: Bericht, TN-Liste, Gutachten…', de: 'Such sie in der offiziellen Liste der Projekt-Records (225 Arten). Auf Deutsch, Englisch oder Spanisch: Bericht, TN-Liste, Gutachten…' },
-      no: { es: 'No lo encuentro en la lista', en: 'I can’t find it on the list', de: 'Nicht in der Liste' }, x: 'q5', find: 1, exitOn: 'find' },
-    q5: { n: 5, s: { es: '¿Decisión o resultado?', en: 'Decision or result?', de: 'Entscheidung oder Ergebnis?' }, q: { es: '¿Documenta una decisión, un compromiso o un resultado del proyecto?', en: 'Does it document a decision, commitment or result of the project?', de: 'Dokumentiert es eine Entscheidung, Verpflichtung oder ein Ergebnis des Projekts?' }, h: { es: 'Algo que alguien podría necesitar en una auditoría, una evaluación o un traspaso: acuerdos con socios, aprobaciones, productos finales, informes.', en: 'Something someone might need in an audit, evaluation or handover: agreements with partners, approvals, final products, reports.', de: 'Etwas, das bei Prüfung, Evaluierung oder Übergabe gebraucht werden könnte: Vereinbarungen mit Partnern, Genehmigungen, Endprodukte, Berichte.' },
-      yes: { es: 'Sí', en: 'Yes', de: 'Ja' }, no: { es: 'No, es de apoyo o de trabajo interno', en: 'No, it is supporting or internal work', de: 'Nein, Arbeits- oder Hilfsdokument' }, y: 'rMaybe', x: 'rNo', exitOn: 'both' }
+    q1: { n: 1, s: t('¿Versión final?', 'Final version?', 'Finale Version?'), q: t('¿Es la versión final del documento?', 'Is this the final version of the document?', 'Ist es die finale Version des Dokuments?'),
+      h: t('O su proceso ya terminó: el evento se hizo, el informe se envió, el producto se aprobó.', 'Or its process has ended: the event took place, the report was sent, the product was approved.', 'Oder der Prozess ist abgeschlossen: Die Veranstaltung fand statt, der Bericht wurde versandt, das Produkt abgenommen.'),
+      o: [[t('Sí, es final', 'Yes, it is final', 'Ja, final'), t('El proceso terminó', 'The process has ended', 'Prozess abgeschlossen'), 'q2'], [t('No, todavía', 'No, not yet', 'Nein, noch nicht'), t('Se sigue trabajando', 'Still in progress', 'Noch in Arbeit'), 'rDraft']] },
+    q2: { n: 2, s: t('¿Ya está en otro sistema?', 'Already in another system?', 'Schon in anderem System?'), q: t('¿Ya está guardado en otro sistema con archivo?', 'Is it already stored in another system with an archive?', 'Liegt es schon in einem anderen System mit Archiv?'),
+      h: t('SAP S/4HANA, MIRAI, Concur, VMS o WinPaccs (contabilidad del proyecto).', 'SAP S/4HANA, MIRAI, Concur, VMS or WinPaccs (project accounting).', 'SAP S/4HANA, MIRAI, Concur, VMS oder WinPaccs (Projektbuchhaltung).'),
+      o: [[t('Sí', 'Yes', 'Ja'), t('Ya está archivado allí', 'It is archived there', 'Dort bereits archiviert'), 'rOther'], [t('No', 'No', 'Nein'), t('Solo existe aquí', 'It only exists here', 'Existiert nur hier'), 'q3']] },
+    q3: { n: 3, s: t('¿Lo firmó otra unidad?', 'Signed by another unit?', 'Von anderer Einheit unterzeichnet?'), q: t('¿Es un contrato, compra o grant de otra unidad?', 'Is it a contract, purchase or grant of another unit?', 'Ist es ein Vertrag, eine Beschaffung oder ein Zuschuss einer anderen Einheit?'),
+      h: t('Por ejemplo, tramitado por la Agencia o la UDS. El producto que entrega la consultora sí es del proyecto.', 'For example, handled by the Agency or Service Unit. The consultant’s deliverable does belong to the project.', 'Zum Beispiel über Agentur oder Service Unit abgewickelt (Leistungs- oder Zuschussvertrag). Das gelieferte Produkt gehört dem Projekt.'),
+      o: [[t('Sí, otra unidad', 'Yes, another unit', 'Ja, andere Einheit'), t('Agencia / UDS / Sede', 'Agency / SU / Head Office', 'Agentur / SU / Zentrale'), 'rUnit'], [t('No', 'No', 'Nein'), t('Es del proyecto', 'It is the project’s', 'Gehört dem Projekt'), 'q4']] },
+    q4: { n: 4, s: t('¿Tipo en la lista oficial?', 'Type on the official list?', 'Art auf der offiziellen Liste?'), q: t('¿Qué tipo de documento es?', 'What type of document is it?', 'Welche Dokumentart ist es?'),
+      h: t('Búscalo en la lista oficial de records de proyectos (225 tipos). En español, inglés o alemán: informe, Bericht, TN-Liste…', 'Look it up in the official list of project records (225 types). In Spanish, English or German: report, Bericht, TN-Liste…', 'Such sie in der offiziellen Liste der Projekt-Records (225 Arten). Auf Deutsch, Englisch oder Spanisch: Bericht, TN-Liste, informe…'), find: 1 },
+    q5: { n: 5, s: t('¿Decisión o resultado?', 'Decision or result?', 'Entscheidung oder Ergebnis?'), q: t('¿Documenta una decisión o un resultado del proyecto?', 'Does it document a decision or result of the project?', 'Dokumentiert es eine Entscheidung oder ein Ergebnis des Projekts?'),
+      h: t('Algo que alguien necesitaría en una auditoría, una evaluación o un traspaso.', 'Something someone would need in an audit, evaluation or handover.', 'Etwas, das bei Prüfung, Evaluierung oder Übergabe gebraucht würde.'),
+      o: [[t('Sí', 'Yes', 'Ja'), t('Acuerdo, aprobación, producto', 'Agreement, approval, product', 'Vereinbarung, Genehmigung, Produkt'), 'rMaybe'], [t('No', 'No', 'Nein'), t('Documento de apoyo', 'Supporting document', 'Hilfsdokument'), 'rNo']] }
   };
   var R = {
-    rDraft: { c: 'mid', s: { es: 'Todavía no', en: 'Not yet', de: 'Noch nicht' }, b: { es: 'Todavía no', en: 'Not yet', de: 'Noch nicht' }, p: { es: 'Sigue trabajándolo en Teams con tu equipo. Se archiva solo la versión final, cuando termine el proceso.', en: 'Keep working on it in Teams with your team. Only the final version is archived, once the process ends.', de: 'Weiter in Teams mit dem Team bearbeiten. Archiviert wird nur die finale Version, wenn der Prozess abgeschlossen ist.' } },
-    rOther: { c: 'no', s: { es: 'No en CORE', en: 'Not in CORE', de: 'Nicht in CORE' }, b: { es: 'No lo archives en CORE', en: 'Don’t archive it in CORE', de: 'Nicht in CORE archivieren' }, p: { es: 'No se duplica lo que ya está en otro sistema. Si te sirve como referencia, deja una copia en Teams sin archivarla.', en: 'What is already in another system is not duplicated. If useful as reference, keep a copy in Teams without archiving it.', de: 'Was schon in einem anderen System liegt, wird nicht doppelt archiviert. Als Referenz kann eine Kopie in Teams liegen, ohne Archivierung.' } },
-    rUnit: { c: 'unit', s: { es: 'Otra unidad', en: 'Another unit', de: 'Andere Einheit' }, b: { es: 'Lo archiva la unidad que lo firma', en: 'The signing unit archives it', de: 'Die unterzeichnende Einheit archiviert es' }, p: { es: 'La Agencia / UDS lo archiva en su propia sala CORE, con su ID. El proyecto no lo archiva; si lo necesita, guarda una copia en Teams. Sin esa copia, quizá no tengas acceso al contrato en el archivo.', en: 'The Agency / Service Unit archives it in its own CORE room, with its own ID. The project doesn’t; if needed, keep a copy in Teams. Without it you may not have access to the contract in the archive.', de: 'Agentur / Service Unit archiviert im eigenen CORE-Raum mit eigener ID. Das Projekt archiviert nicht; bei Bedarf Kopie in Teams ablegen. Ohne Kopie hast du im Archiv evtl. keinen Zugriff auf den Vertrag.' } },
-    rList: { c: 'ok', s: { es: 'Archivar con su categoría', en: 'Archive with its category', de: 'Mit Kategorie archivieren' } },
-    rMaybe: { c: 'mid', s: { es: 'Opcional, recomendable', en: 'Optional, recommended', de: 'Optional, empfohlen' }, b: { es: 'Probablemente sí: es opcional pero recomendable', en: 'Probably yes: optional but recommended', de: 'Wahrscheinlich ja: optional, aber empfohlen' }, p: { es: 'No es un tipo obligatorio de la lista, pero tiene valor para la memoria del proyecto. Si lo archivas, usa la categoría más cercana (revisa la lista de categorías abajo) y confírmala con tu Records Manager.', en: 'It is not a mandatory type on the list, but it has value for the project’s memory. If you archive it, use the closest category (see the category list below) and confirm it with your Records Manager.', de: 'Keine Pflichtart der Liste, aber wertvoll fürs Projektgedächtnis (aufbewahrungswürdig). Wenn du archivierst, die nächstpassende Kategorie wählen (Kategorienliste unten) und mit deinem Records Manager abstimmen.' } },
-    rNo: { c: 'no', s: { es: 'No archivar', en: 'Don’t archive', de: 'Nicht archivieren' }, b: { es: 'No hace falta archivarlo', en: 'No need to archive it', de: 'Muss nicht archiviert werden' }, p: { es: 'Déjalo en Teams (o en OneDrive si es personal). CORE es para records: archivar solo lo necesario y relevante.', en: 'Leave it in Teams (or OneDrive if personal). CORE is for records: archive only what is necessary and relevant.', de: 'In Teams lassen (oder OneDrive, wenn persönlich). CORE ist für Records: nur Notwendiges und Relevantes archivieren.' } }
+    rDraft: { c: 'mid', s: t('Todavía no', 'Not yet', 'Noch nicht'), p: t('Sigue trabajándolo en Teams con tu equipo. Se archiva solo la versión final, cuando termine el proceso.', 'Keep working on it in Teams with your team. Only the final version is archived, once the process ends.', 'Weiter in Teams mit dem Team bearbeiten. Archiviert wird nur die finale Version, wenn der Prozess abgeschlossen ist.') },
+    rOther: { c: 'no', s: t('No en CORE', 'Not in CORE', 'Nicht in CORE'), p: t('No se duplica lo que ya está en otro sistema. Si te sirve de referencia, deja una copia en Teams sin archivarla.', 'What is already in another system is not duplicated. If useful as reference, keep a copy in Teams without archiving it.', 'Was schon in einem anderen System liegt, wird nicht doppelt archiviert. Als Referenz eine Kopie in Teams ablegen, ohne Archivierung.') },
+    rUnit: { c: 'unit', s: t('Lo archiva esa unidad', 'That unit archives it', 'Diese Einheit archiviert'), p: t('La Agencia o la UDS lo archiva en su propia sala CORE, con su ID. Si lo necesitas a mano, guarda una copia en Teams.', 'The Agency or Service Unit archives it in its own CORE room, with its own ID. If you need it at hand, keep a copy in Teams.', 'Agentur oder Service Unit archiviert im eigenen CORE-Raum mit eigener ID. Bei Bedarf eine Kopie in Teams ablegen.') },
+    rMaybe: { c: 'mid', s: t('Opcional, recomendable', 'Optional, recommended', 'Optional, empfohlen'), p: t('No es un tipo obligatorio, pero tiene valor para la memoria del proyecto. Usa la categoría más cercana (lista de categorías abajo) y confírmala con tu Records Manager.', 'Not a mandatory type, but valuable for the project’s memory. Use the closest category (category list below) and confirm it with your Records Manager.', 'Keine Pflichtart, aber wertvoll fürs Projektgedächtnis (aufbewahrungswürdig). Nächstpassende Kategorie wählen (Liste unten) und mit dem Records Manager abstimmen.') },
+    rNo: { c: 'no', s: t('No hace falta', 'Not needed', 'Nicht nötig'), p: t('Déjalo en Teams (u OneDrive si es personal). CORE es solo para records: lo necesario y relevante.', 'Leave it in Teams (or OneDrive if personal). CORE is only for records: what is necessary and relevant.', 'In Teams lassen (oder OneDrive, wenn persönlich). CORE ist nur für Records: Notwendiges und Relevantes.') }
   };
   var TT = {
-    title: { es: 'Mapa de decisión', en: 'Decision map', de: 'Entscheidungskarte' },
-    restart: { es: 'Empezar de nuevo', en: 'Start over', de: 'Neu beginnen' },
-    back: { es: 'Volver a esta pregunta', en: 'Back to this question', de: 'Zurück zu dieser Frage' },
-    q: { es: 'Pregunta', en: 'Question', de: 'Frage' },
-    ph: { es: 'Ej.: lista de participantes, informe final, study, Bericht…', en: 'E.g.: participant list, final report, study, Bericht…', de: 'Z. B.: TN-Liste, Schlussbericht, Studie, Bericht…' },
-    noHit: { es: 'Nada coincide. Prueba otra palabra o usa “No lo encuentro”.', en: 'Nothing matches. Try another word or use “I can’t find it”.', de: 'Keine Treffer. Anderes Wort versuchen oder „Nicht in der Liste“ wählen.' },
-    aria: { es: 'Buscar tipo de documento', en: 'Search document type', de: 'Dokumentart suchen' },
-    result: { es: 'Resultado', en: 'Result', de: 'Ergebnis' }
+    path: t('Tu camino', 'Your path', 'Dein Weg'), answered: t(' de 5 respondidas', ' of 5 answered', ' von 5 beantwortet'),
+    brand: t('¿Esto se archiva en CORE?', 'Does this go into CORE?', 'Kommt das ins CORE-Archiv?'), q: t('Pregunta', 'Question', 'Frage'), result: t('Resultado', 'Result', 'Ergebnis'),
+    demo: t('▶ Ver un ejemplo', '▶ Show an example', '▶ Beispiel ansehen'), restart: t('Empezar de nuevo', 'Start over', 'Neu beginnen'),
+    ph: t('Ej.: informe de avance, lista de participantes, Bericht…', 'E.g.: progress report, participant list, Bericht…', 'Z. B.: Fortschrittsbericht, TN-Liste, Bericht…'),
+    none: t('No lo encuentro en la lista', 'I can’t find it on the list', 'Nicht in der Liste'), noHit: t('Nada coincide. Prueba otra palabra o usa “No lo encuentro”.', 'Nothing matches. Try another word or use “I can’t find it”.', 'Keine Treffer. Anderes Wort versuchen oder „Nicht in der Liste“ wählen.'),
+    more: t('Ver la ficha completa', 'See full details', 'Vollständige Angaben'), back: t('Volver a esta pregunta', 'Back to this question', 'Zurück zu dieser Frage'),
+    lg: [['#22C55E', t('Archivar', 'Archive', 'Archivieren')], ['#F5B014', t('Opcional / aún no', 'Optional / not yet', 'Optional / noch nicht')], ['#94A3B8', t('Otra unidad', 'Another unit', 'Andere Einheit')], ['#F43F5E', t('No en CORE', 'Not in CORE', 'Nicht in CORE')]]
   };
-  var ORDER = ['q1', 'q2', 'q3', 'q4', 'q5'];
-  var tree = document.getElementById('tree'), state = { at: 'q1', path: [], end: null, pick: null };
-  function exitsOf(id) {
-    var q = Q[id];
-    if (id === 'q4') return [['rList', 'find']];
-    if (id === 'q5') return [['rMaybe', 'yes'], ['rNo', 'no']];
-    return [[q.exitOn === 'no' ? q.x : q.y, q.exitOn]];
+  var ORDER = ['q1', 'q2', 'q3', 'q4', 'q5'], OUTC = { O: 'ok', U: 'unit', X: 'no', C: 'mid' };
+  var tree = document.getElementById('tree'), st = { cur: 'q1', path: [], end: null, pick: null }, demoT = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function endInfo() {
+    if (st.pick != null) { var r = RECS[st.pick], c = r.c == null ? null : CATS[r.c]; return { c: OUTC[r.o], s: L(T.out[r.o]) }; }
+    return st.end ? { c: R[st.end].c, s: L(R[st.end].s) } : null;
   }
-  function renderMap() {
-    var done = state.path.map(function (p) { return p.id; });
-    var h = '<div class="tz-map" aria-label="' + esc(L(TT.title)) + '"><p class="tz-title">' + L(TT.title) + '</p>';
-    ORDER.forEach(function (id, i) {
-      var st = (state.at === id && !state.end) ? 'cur' : (done.indexOf(id) >= 0 ? 'done' : 'todo');
-      if (state.end && state.path.length && state.path[state.path.length - 1].id === id) st = 'done last';
-      h += '<div class="tz-row ' + st + '">';
-      h += '<div class="tz-spine">' + (i ? '<i class="up"></i>' : '') + '<button type="button" class="tz-node" data-go="' + id + '"' + (st === 'todo' ? ' disabled' : '') + ' title="' + esc(L(TT.back)) + '">' + Q[id].n + '</button>' + (i < ORDER.length - 1 ? '<i class="down"></i>' : '') + '</div>';
-      h += '<div class="tz-q">' + esc(L(Q[id].s)) + '</div><div class="tz-exits">';
-      exitsOf(id).forEach(function (e) {
-        var reached = state.end === e[0];
-        h += '<span class="tz-leaf ' + R[e[0]].c + (reached ? ' on' : '') + '"><em>' + esc(L(e[1] === 'find' ? { es: 'En la lista', en: 'On the list', de: 'In der Liste' } : e[1] === 'yes' ? { es: 'Sí', en: 'Yes', de: 'Ja' } : { es: 'No', en: 'No', de: 'Nein' })) + '</em>' + esc(L(R[e[0]].s)) + '</span>';
-      });
-      h += '</div></div>';
+  function mapHtml() {
+    var ids = st.path.map(function (p) { return p.id; }), last = ids[ids.length - 1], ei = endInfo();
+    var h = '<aside class="tp-map" aria-label="' + esc(L(TT.path)) + '"><div class="tp-mh"><b>' + L(TT.path) + '</b><span>' + st.path.length + L(TT.answered) + '</span></div>';
+    ORDER.forEach(function (id) {
+      var k = ids.indexOf(id), cls = 'tp-st';
+      if (k >= 0) cls += ' done' + ((!ei || id !== last) ? ' pass' : '');
+      else if (id === st.cur && !ei) cls += ' cur';
+      var orb = k >= 0 ? '<button type="button" class="tp-orb" data-go="' + id + '" title="' + esc(L(TT.back)) + '" aria-label="' + esc(L(TT.back) + ' ' + Q[id].n) + '">' + Q[id].n + '</button>' : '<span class="tp-orb">' + Q[id].n + '</span>';
+      h += '<div class="' + cls + '"><div class="tp-rail">' + orb + '<span class="tp-seg"><i></i></span></div><div class="tp-txt"><div class="tp-q">' + esc(L(Q[id].s)) + '</div>'
+        + (k >= 0 ? '<span class="tp-chip">↳ ' + esc(st.path[k].label) + '</span>' : '')
+        + (ei && id === last ? '<div class="tp-out k-' + ei.c + '"><span class="tp-arm"></span><span class="tp-leaf">' + esc(ei.s) + '</span></div>' : '') + '</div></div>';
     });
-    return h + '</div>';
+    h += '<div class="tp-legend">' + TT.lg.map(function (x) { return '<span><i style="background:' + x[0] + '"></i>' + esc(L(x[1])) + '</span>'; }).join('') + '</div>';
+    return h + '</aside>';
   }
-  function renderCard() {
-    var h = '<div class="tz-card">';
-    if (state.pick != null) {
-      h += '<p class="tz-step">' + L(TT.result) + '</p>' + recRow(RECS[state.pick], true);
-    } else if (state.end) {
-      var r = R[state.end];
-      h += '<p class="tz-step">' + L(TT.result) + '</p><div class="verdict ' + r.c + '"><b>' + esc(L(r.b)) + '</b><p>' + esc(L(r.p)) + '</p></div>';
+  function resultHtml() {
+    var h;
+    if (st.pick != null) {
+      var r = RECS[st.pick], c = r.c == null ? null : CATS[r.c], v = T.v[r.o], note = tx(NOTES, r.n);
+      var p = r.o === 'O' ? L(v.p) + (c ? L(v.w) + ' “' + esc(catName(c)) + '”.' : '.') + (c && c[6] === 'r' ? L(v.red) : '') : esc(note || '') + (r.o === 'U' ? L(T.v.U.p) : '');
+      h = '<div class="tp-res ' + OUTC[r.o] + '"><div class="tp-eye">' + L(TT.result) + ' · ' + esc(recName(r)) + '</div><h3>' + L(v.b) + '</h3><p>' + p + '</p>';
+      if (c) h += '<div class="tp-terms"><span><i>DE</i>' + esc(c[5]) + '</span><span class="lite"><i>EN</i>' + esc(c[4]) + '</span><span class="lite"><i>ES</i>' + esc(c[2]) + '</span></div>';
+      h += '</div><details class="tp-more"><summary>' + L(TT.more) + '</summary>' + recBody(r, true) + '</details>';
     } else {
-      var q = Q[state.at];
-      h += '<p class="tz-step">' + L(TT.q) + ' ' + q.n + ' / 5</p><p class="tree-q">' + esc(L(q.q)) + '</p><p class="tree-help">' + esc(L(q.h)) + '</p>';
-      if (q.find) h += '<div class="finder-bar"><input id="treeQ" type="search" placeholder="' + esc(L(TT.ph)) + '" autocomplete="off" aria-label="' + esc(L(TT.aria)) + '"></div><div id="treeHits" class="finder-list" style="max-height:300px;margin-bottom:12px"></div>';
-      h += '<div class="tree-opts">';
-      if (q.yes) h += '<button type="button" class="tree-opt pri" data-a="yes">' + esc(L(q.yes)) + '</button>';
-      h += '<button type="button" class="tree-opt" data-a="no">' + esc(L(q.no)) + '</button></div>';
+      var x = R[st.end];
+      h = '<div class="tp-res ' + x.c + '"><div class="tp-eye">' + L(TT.result) + '</div><h3>' + esc(L(x.s)) + '</h3><p>' + esc(L(x.p)) + '</p></div>';
     }
-    if (state.path.length) h += '<div class="tree-back"><button type="button" data-restart>' + L(TT.restart) + '</button></div>';
+    return '<div class="tp-card">' + h + '</div>';
+  }
+  function askHtml() {
+    var q = Q[st.cur], h = '<div class="tp-card"><div class="tp-eye">' + L(TT.q) + ' ' + q.n + '</div><h3>' + esc(L(q.q)) + '</h3><p class="tp-help">' + esc(L(q.h)) + '</p>';
+    if (q.find) {
+      h += '<div class="tp-search"><input id="treeQ" type="search" autocomplete="off" placeholder="' + esc(L(TT.ph)) + '" aria-label="' + esc(L(TT.ph)) + '"><div class="tp-hits" id="treeHits"></div><button type="button" class="tp-none" data-none>' + L(TT.none) + ' →</button></div>';
+    } else {
+      h += '<div class="tp-opts">' + q.o.map(function (o, k) { return '<button type="button" class="tp-opt ' + (k ? 'n' : 'y') + '" data-k="' + k + '"><kbd>' + (k + 1) + '</kbd><span class="ic">' + (k ? '✕' : '✓') + '</span><b>' + esc(L(o[0])) + '</b><small>' + esc(L(o[1])) + '</small></button>'; }).join('') + '</div>';
+    }
     return h + '</div>';
   }
-  function renderTree() {
-    tree.innerHTML = '<div class="tz">' + renderMap() + renderCard() + '</div>';
+  function renderTree(focus) {
+    var done = !!(st.end || st.pick != null), n = done ? Q[st.path[st.path.length - 1].id].n : Q[st.cur].n;
+    tree.innerHTML = '<div class="tp">' + mapHtml() + '<section class="tp-ask"><div class="tp-top"><div class="tp-brand"><i></i>' + L(TT.brand) + '</div><div class="tp-count"><b>' + pad(n) + '</b> / 05</div></div>'
+      + '<div class="tp-prog"><i style="width:' + (done ? 100 : (st.path.length / 5 * 100)) + '%"></i></div><div aria-live="polite">' + (done ? resultHtml() : askHtml()) + '</div>'
+      + '<div class="tp-bottom"><button type="button" class="tp-ghost dark" data-demo>' + L(TT.demo) + '</button><button type="button" class="tp-ghost" data-restart>' + L(TT.restart) + '</button></div></section></div>';
     var q = document.getElementById('treeQ');
-    if (q) q.addEventListener('input', function () {
-      var hits = q.value.trim().length < 2 ? [] : search(q.value).slice(0, 12);
-      document.getElementById('treeHits').innerHTML = hits.map(function (r) { var c = r.c == null ? null : CATS[r.c]; return '<button type="button" class="tree-hit" data-pick="' + r.i + '"><b>' + esc(recName(r)) + '</b><small>' + (c ? '<span class="de-inline">' + esc(c[5]) + '</span> · ' + esc(catName(c)) : esc(L(T.out[r.o]))) + '</small></button>'; }).join('') || (q.value.trim().length >= 2 ? '<p class="tree-help" style="margin:0">' + L(TT.noHit) + '</p>' : '');
-    });
+    if (q) {
+      q.addEventListener('input', function () {
+        var hits = q.value.trim().length < 2 ? [] : search(q.value).slice(0, 10);
+        document.getElementById('treeHits').innerHTML = hits.map(function (r) { var c = r.c == null ? null : CATS[r.c]; return '<button type="button" class="tp-hit" data-pick="' + r.i + '">' + esc(recName(r)) + '<small>' + (c ? '<b>' + esc(c[5]) + '</b> · ' + esc(catName(c)) : esc(L(T.out[r.o]))) + '</small></button>'; }).join('') || (q.value.trim().length >= 2 ? '<p class="tp-help" style="margin:0;grid-column:1/-1">' + L(TT.noHit) + '</p>' : '');
+      });
+      if (focus) q.focus({ preventScroll: true });
+    } else if (focus) { var b = tree.querySelector('.tp-opt, .tp-res'); if (b && b.focus) b.focus({ preventScroll: true }); }
   }
-  function answer(a) {
-    var q = Q[state.at];
-    state.path.push({ id: state.at, a: a });
-    var next = a === 'yes' ? q.y : q.x;
-    if (R[next]) { state.end = next; } else { state.at = next; }
-    renderTree();
+  function go(next, label, focus) {
+    st.path.push({ id: st.cur, label: label });
+    if (R[next]) st.end = next; else st.cur = next;
+    renderTree(focus);
   }
+  function choose(k) { var q = Q[st.cur]; if (st.end || st.pick != null || q.find) return; go(q.o[k][2], L(q.o[k][0]), true); }
+  function pick(i, focus) { st.path.push({ id: 'q4', label: recName(RECS[i]) }); st.pick = i; renderTree(focus); }
+  function restart() { clearTimeout(demoT); st = { cur: 'q1', path: [], end: null, pick: null }; renderTree(); }
   if (tree) {
     tree.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      if (b.hasAttribute('data-restart')) { state = { at: 'q1', path: [], end: null, pick: null }; renderTree(); return; }
-      if (b.dataset.go) { var i = state.path.map(function (p) { return p.id; }).indexOf(b.dataset.go); if (i >= 0) { state.path = state.path.slice(0, i); } state.at = b.dataset.go; state.end = null; state.pick = null; renderTree(); return; }
-      if (b.dataset.pick) { state.path.push({ id: 'q4', a: 'find' }); state.end = 'rList'; state.pick = +b.dataset.pick; renderTree(); return; }
-      if (b.dataset.a) answer(b.dataset.a);
+      if (b.hasAttribute('data-restart')) { restart(); return; }
+      if (b.hasAttribute('data-demo')) {
+        restart();
+        var target = RECS.filter(function (r) { return r.en === 'Progress report'; })[0] || RECS[0], steps = [0, 1, 1, 'pick'], s = 0;
+        (function step() { if (s >= steps.length) return; var a = steps[s++]; if (a === 'pick') pick(target.i); else choose(a); demoT = setTimeout(step, 1200); })();
+        return;
+      }
+      if (b.dataset.go) { clearTimeout(demoT); var i = st.path.map(function (p) { return p.id; }).indexOf(b.dataset.go); st.path = st.path.slice(0, i); st.cur = b.dataset.go; st.end = null; st.pick = null; renderTree(true); return; }
+      if (b.dataset.pick) { pick(+b.dataset.pick, true); return; }
+      if (b.hasAttribute('data-none')) { go('q5', L(TT.none), true); return; }
+      if (b.dataset.k) choose(+b.dataset.k);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '1' && e.key !== '2') return;
+      var v = document.getElementById('que-archivar');
+      if (!v || !v.classList.contains('on') || window.coreTourActive || (e.target && /input|textarea|select/i.test(e.target.tagName))) return;
+      choose(+e.key - 1);
     });
     renderTree();
   }
