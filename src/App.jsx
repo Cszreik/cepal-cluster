@@ -526,6 +526,12 @@ function RegistroTab({ db, currentWeek, setCurrentWeek }) {
   const grouped = {};
   desks.forEach(d => { if (!grouped[d.office]) grouped[d.office] = []; grouped[d.office].push(d); });
 
+  // Leyenda: solo las personas anotadas esta semana, para traducir las iniciales
+  const weekPeople = useMemo(() => {
+    const ids = new Set(Object.values(weekRecords));
+    return people.filter(p => ids.has(p.id)).sort((a, b) => a.initials.localeCompare(b.initials));
+  }, [people, weekRecords]);
+
   const todayDow = new Date().getDay();
   const todayDayIdx = isCurrent && todayDow >= 1 && todayDow <= 5 ? todayDow - 1 : -1;
 
@@ -716,6 +722,19 @@ function RegistroTab({ db, currentWeek, setCurrentWeek }) {
           </table>
         </div>
       </div>
+
+      {weekPeople.length > 0 && (
+        <div style={{ ...F.card, overflow: "hidden", marginTop: 16 }}>
+          <div style={F.cardHeader}><span style={F.cardHeaderText}>Personas de esta semana</span></div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", padding: "12px 16px" }}>
+            {weekPeople.map(p => (
+              <span key={p.id} style={{ fontSize: 13, color: G.grayDk }}>
+                <strong style={{ color: "#004E66" }}>{p.initials}</strong> = {p.name}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
